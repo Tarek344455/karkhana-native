@@ -106,9 +106,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 index: _selectedIndex,
                 children: [
                   _buildDashboard(),
-                  _buildFileManager(),
-                  _buildSystemMonitor(),
-                  _buildSettings(),
+                  const FileManagerScreen(),
+                  const SystemMonitorScreen(),
+                  const SettingsScreen(),
                 ],
               ),
         bottomNavigationBar: NavigationBar(
@@ -185,12 +185,18 @@ class _HomeScreenState extends State<HomeScreen> {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             children: [
-              _quickActionCard(Icons.file_present, isArabic ? 'مدير الملفات' : 'File Manager', () {}),
-              _quickActionCard(Icons.memory, isArabic ? 'مراقب النظام' : 'System Monitor', () {}),
+              _quickActionCard(Icons.file_present, isArabic ? 'مدير الملفات' : 'File Manager', () {
+                setState(() => _selectedIndex = 1);
+              }),
+              _quickActionCard(Icons.memory, isArabic ? 'مراقب النظام' : 'System Monitor', () {
+                setState(() => _selectedIndex = 2);
+              }),
               _quickActionCard(Icons.code, isArabic ? 'جلسات OpenCode' : 'OpenCode Sessions', () {}),
               _quickActionCard(Icons.auto_awesome, isArabic ? 'الأتمتة والوظائف' : 'Automation', () {}),
               _quickActionCard(Icons.notifications, isArabic ? 'التقارير والإشعارات' : 'Reports', () {}),
-              _quickActionCard(Icons.settings, isArabic ? 'الإعدادات' : 'Settings', () {}),
+              _quickActionCard(Icons.settings, isArabic ? 'الإعدادات' : 'Settings', () {
+                setState(() => _selectedIndex = 3);
+              }),
             ],
           ),
           const SizedBox(height: 16),
@@ -256,17 +262,145 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+}
 
-  Widget _buildFileManager() {
-    return const Center(child: Text('مدير الملفات - قيد التطوير'));
+class FileManagerScreen extends StatefulWidget {
+  const FileManagerScreen({super.key});
+
+  @override
+  State<FileManagerScreen> createState() => _FileManagerScreenState();
+}
+
+class _FileManagerScreenState extends State<FileManagerScreen> {
+  static const platform = MethodChannel('karkhana.native.app/bridge');
+  List<Map<String, dynamic>> _items = [];
+  String _currentPath = '/mnt/sdcard/opencode/build-vault';
+  bool _isLoading = false;
+
+  Future<void> _loadDirectory(String path) async {
+    setState(() => _isLoading = true);
+    try {
+      final result = await platform.invokeMethod('listVault', {'path': path});
+      if (result['exists'] == true) {
+        setState(() {
+          _items = List<Map<String, dynamic>>.from(result['items']);
+          _currentPath = path;
+        });
+      }
+    } catch (e) {
+      debugPrint('Load directory error: $e');
+    } finally {
+      setState(() => _isLoading = false);
+    }
   }
 
-  Widget _buildSystemMonitor() {
-    return const Center(child: Text('مراقب النظام - قيد التطوير'));
+  @override
+  void initState() {
+    super.initState();
+    _loadDirectory('/mnt/sdcard/opencode/build-vault');
   }
 
-  Widget _buildSettings() {
-    return const SettingsScreen();
+  @override
+  Widget build(BuildContext context) {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(isArabic ? 'مدير الملفات' : 'File Manager'),
+        subtitle: Text(_currentPath),
+      ),
+      body: _isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : ListView.builder(
+              itemCount: _items.length,
+              itemBuilder: (context, index) {
+                final item = _items[index];
+                final isDir = item['isDirectory'] == true;
+                return ListTile(
+                  leading: Icon(isDir ? Icons.folder : Icons.description),
+                  title: Text(item['name'] ?? ''),
+                  trailing: isDir ? const Icon(Icons.chevron_right) : null,
+                  onTap: isDir ? () => _loadDirectory(item['path']) : null,
+                );
+              },
+            ),
+    );
+  }
+}
+
+class SystemMonitorScreen extends StatefulWidget {
+  const SystemMonitorScreen({super.key});
+
+  @override
+  State<SystemMonitorScreen> createState() => _SystemMonitorScreenState();
+}
+
+class _SystemMonitorScreenState extends State<SystemMonitorScreen> {
+  static const platform = MethodChannel('karkhana.native.app/bridge');
+  Map<String, dynamic> _guardStatus = {};
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkGuard();
+  }
+
+  Future<void> _checkGuard() async {
+    try {
+      final result = await platform.invokeMethod('checkFortressGuard');
+      setState(() {
+        _guardStatus = Map<String, dynamic>.from(result as Map);
+        _isLoading = false;
+      });
+    } catch (e) {
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    return Scaffold(
+      appBar: AppBar(title: Text(isArabic ? 'مراقب النظام' : 'System Monitor')),
+      body: _isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(
+              children: [
+                ListTile(
+                  title: Text(isArabic ? 'مسار الخزنة' : 'Vault Path'),
+                  subtitle: Text(_guardStatus['vaultPath'] ?? '-'),
+                ),
+                ListTile(
+                  title: Text(isArabic ? 'فورتريس جارد موجود' : 'Fortress Guard Exists'),
+                  subtitle: Text(_guardStatus['fortressGuardExists'] == true ? 'نعم' : 'لا'),
+                ),
+                ListTile(
+                  title: Text(isArabic ? 'ترينيتي موجود' : 'Trinity Exists'),
+                  subtitle: Text(_guardStatus['trinityExists'] == true ? 'نعم' : 'لا'),
+                ),
+                ListTile(
+                  title: Text(isArabic ? 'حالة النظام موجود' : 'System State Exists'),
+                  subtitle: Text(_guardStatus['stateExists'] == true ? 'نعم' : 'لا'),
+                ),
+                const Divider(),
+                ListTile(
+                  title: Text(isArabic ? 'تشغيل فورتريس جارد' : 'Run Fortress Guard'),
+                  trailing: ElevatedButton(
+                    onPressed: () async {
+                      try {
+                        await platform.invokeMethod('runFortressGuard', {'timeoutSec': 60});
+                      } catch (e) {
+                        debugPrint('Guard error: $e');
+                      }
+                    },
+                    child: Text(isArabic ? 'تشغيل' : 'Run'),
+                  ),
+                ),
+              ],
+            ),
+    );
   }
 }
 
@@ -291,6 +425,11 @@ class SettingsScreen extends StatelessWidget {
           ListTile(
             title: Text(isArabic ? 'اللغة والاتجاه' : 'Language & Direction'),
             subtitle: Text(isArabic ? 'العربية - RTL' : 'English - LTR'),
+          ),
+          const Divider(),
+          ListTile(
+            title: Text(isArabic ? 'حول التطبيق' : 'About'),
+            subtitle: const Text('KARKHANA Native v0.1.0'),
           ),
         ],
       ),
