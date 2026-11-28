@@ -306,11 +306,23 @@ class _FileManagerScreenState extends State<FileManagerScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(isArabic ? 'مدير الملفات' : 'File Manager'),
-        subtitle: Text(_currentPath),
       ),
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : ListView.builder(
+      body: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(8),
+            color: Theme.of(context).colorScheme.surfaceContainerHighest,
+            child: Text(
+              _currentPath,
+              style: Theme.of(context).textTheme.bodySmall,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          Expanded(
+            child: _isLoading
+                ? const Center(child: CircularProgressIndicator())
+                : ListView.builder(
               itemCount: _items.length,
               itemBuilder: (context, index) {
                 final item = _items[index];
@@ -323,6 +335,9 @@ class _FileManagerScreenState extends State<FileManagerScreen> {
                 );
               },
             ),
+          ),
+        ],
+      ),
     );
   }
 }
