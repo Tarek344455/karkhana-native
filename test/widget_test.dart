@@ -12,13 +12,15 @@ void main() {
     
     expect(find.byType(NavigationDestination), findsNWidgets(5));
     
+    // The 5th destination is the menu (more) icon
     expect(find.byIcon(Icons.menu), findsOneWidget);
   });
 
   testWidgets('drawer opens and shows menu items', (WidgetTester tester) async {
     await tester.pumpWidget(const KarkhanaApp());
     
-    await tester.tap(find.byIcon(Icons.menu));
+    // Tap the menu icon in the NavigationBar (5th destination)
+    await tester.tap(find.byIcon(Icons.menu).last);
     await tester.pumpAndSettle();
     
     // Drawer items are in Arabic (default locale)
