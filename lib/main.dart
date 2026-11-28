@@ -108,67 +108,45 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         body: _isLoading
             ? const Center(child: CircularProgressIndicator())
-            : IndexedStack(
-                index: _selectedIndex,
-                children: [
-                  _buildDashboard(),
-                  const FileManagerScreen(),
-                  const SystemMonitorScreen(),
-                  const AutomationScreen(),
-                  const ReportsScreen(),
-                  const WorkspaceScreen(),
-                  const OpenCodeSessionsScreen(),
-                  const TerminalScreen(),
-                  const AIWorkspaceScreen(),
-                  const SettingsScreen(),
-                ],
+            : Scaffold(
+                drawer: _buildDrawer(),
+                body: IndexedStack(
+                  index: _selectedIndex,
+                  children: [
+                    _buildDashboard(),
+                    const FileManagerScreen(),
+                    const SystemMonitorScreen(),
+                    const TerminalScreen(),
+                    const SettingsScreen(),
+                  ],
+                ),
+                bottomNavigationBar: NavigationBar(
+                  selectedIndex: _selectedIndex,
+                  onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+                  destinations: const [
+                    NavigationDestination(
+                      icon: Icon(Icons.dashboard),
+                      label: 'الرئيسية',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.folder),
+                      label: 'ملفات',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.memory),
+                      label: 'النظام',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.terminal),
+                      label: 'المحطة',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.menu),
+                      label: 'المزيد',
+                    ),
+                  ],
+                ),
               ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.dashboard),
-              label: 'الرئيسية',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.folder),
-              label: 'ملفات',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.memory),
-              label: 'النظام',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.auto_awesome),
-              label: 'الأتمتة',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.assessment),
-              label: 'التقارير',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.workspace_premium),
-              label: 'المشاريع',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.code),
-              label: 'OpenCode',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.terminal),
-              label: 'المحطة',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.psychology),
-              label: 'AI Workspace',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.settings),
-              label: 'الإعدادات',
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -301,6 +279,88 @@ class _HomeScreenState extends State<HomeScreen> {
             Text(label),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildDrawer() {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    return Drawer(
+      child: ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          DrawerHeader(
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            child: Text(
+              isArabic ? 'القائمة' : 'Menu',
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onPrimary,
+                fontSize: 24,
+              ),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.auto_awesome),
+            title: Text(isArabic ? 'الأتمتة' : 'Automation'),
+            onTap: () {
+              Navigator.pop(context);
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(isArabic ? 'الأتمتة - قيد التطوير' : 'Automation - Coming Soon')),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.assessment),
+            title: Text(isArabic ? 'التقارير' : 'Reports'),
+            onTap: () {
+              Navigator.pop(context);
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(isArabic ? 'التقارير - قيد التطوير' : 'Reports - Coming Soon')),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.workspace_premium),
+            title: Text(isArabic ? 'المشاريع' : 'Projects'),
+            onTap: () {
+              Navigator.pop(context);
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(isArabic ? 'المشاريع - قيد التطوير' : 'Projects - Coming Soon')),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.code),
+            title: const Text('OpenCode'),
+            onTap: () {
+              Navigator.pop(context);
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(isArabic ? 'OpenCode - قيد التطوير' : 'OpenCode - Coming Soon')),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.psychology),
+            title: Text(isArabic ? 'AI Workspace' : 'AI Workspace'),
+            onTap: () {
+              Navigator.pop(context);
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(isArabic ? 'AI Workspace - قيد التطوير' : 'AI Workspace - Coming Soon')),
+              );
+            },
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.settings),
+            title: Text(isArabic ? 'الإعدادات' : 'Settings'),
+            onTap: () {
+              Navigator.pop(context);
+              setState(() => _selectedIndex = 4);
+            },
+          ),
+        ],
       ),
     );
   }
