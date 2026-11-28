@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'screens/automation_screen.dart';
 import 'screens/reports_screen.dart';
 import 'screens/workspace_screen.dart';
+import 'screens/opencode_sessions_screen.dart';
+import 'screens/terminal_screen.dart';
 
 void main() {
   runApp(const KarkhanaApp());
@@ -114,6 +116,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   const AutomationScreen(),
                   const ReportsScreen(),
                   const WorkspaceScreen(),
+                  const OpenCodeSessionsScreen(),
+                  const TerminalScreen(),
                   const SettingsScreen(),
                 ],
               ),
@@ -144,6 +148,14 @@ class _HomeScreenState extends State<HomeScreen> {
             NavigationDestination(
               icon: Icon(Icons.workspace_premium),
               label: 'المشاريع',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.code),
+              label: 'OpenCode',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.terminal),
+              label: 'المحطة',
             ),
             NavigationDestination(
               icon: Icon(Icons.settings),
