@@ -4,7 +4,12 @@ import 'package:karkhana_native/main.dart';
 
 void main() {
   testWidgets('home renders with navigation', (WidgetTester tester) async {
-    await tester.pumpWidget(const KarkhanaApp());
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('ar'),
+        home: KarkhanaApp(),
+      ),
+    );
     
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.byType(Scaffold), findsOneWidget);
