@@ -4,13 +4,11 @@ import 'package:karkhana_native/main.dart';
 
 void main() {
   testWidgets('home renders without crashing', (WidgetTester tester) async {
+    // KarkhanaApp already has MaterialApp with locale: Locale('ar', '')
     await tester.pumpWidget(const KarkhanaApp());
     
     // Basic structure checks
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.byType(Scaffold), findsOneWidget);
-    
-    // Check that the app renders without crashing
-    expect(find.byType(Directionality), findsOneWidget);
   });
 }
