@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'screens/automation_screen.dart';
+import 'screens/reports_screen.dart';
+import 'screens/workspace_screen.dart';
 
 void main() {
   runApp(const KarkhanaApp());
@@ -108,6 +111,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   _buildDashboard(),
                   const FileManagerScreen(),
                   const SystemMonitorScreen(),
+                  const AutomationScreen(),
+                  const ReportsScreen(),
+                  const WorkspaceScreen(),
                   const SettingsScreen(),
                 ],
               ),
@@ -126,6 +132,18 @@ class _HomeScreenState extends State<HomeScreen> {
             NavigationDestination(
               icon: Icon(Icons.memory),
               label: 'النظام',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.auto_awesome),
+              label: 'الأتمتة',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.assessment),
+              label: 'التقارير',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.workspace_premium),
+              label: 'المشاريع',
             ),
             NavigationDestination(
               icon: Icon(Icons.settings),
@@ -191,11 +209,17 @@ class _HomeScreenState extends State<HomeScreen> {
               _quickActionCard(Icons.memory, isArabic ? 'مراقب النظام' : 'System Monitor', () {
                 setState(() => _selectedIndex = 2);
               }),
-              _quickActionCard(Icons.code, isArabic ? 'جلسات OpenCode' : 'OpenCode Sessions', () {}),
-              _quickActionCard(Icons.auto_awesome, isArabic ? 'الأتمتة والوظائف' : 'Automation', () {}),
-              _quickActionCard(Icons.notifications, isArabic ? 'التقارير والإشعارات' : 'Reports', () {}),
-              _quickActionCard(Icons.settings, isArabic ? 'الإعدادات' : 'Settings', () {
+              _quickActionCard(Icons.auto_awesome, isArabic ? 'الأتمتة' : 'Automation', () {
                 setState(() => _selectedIndex = 3);
+              }),
+              _quickActionCard(Icons.assessment, isArabic ? 'التقارير' : 'Reports', () {
+                setState(() => _selectedIndex = 4);
+              }),
+              _quickActionCard(Icons.workspace_premium, isArabic ? 'المشاريع' : 'Projects', () {
+                setState(() => _selectedIndex = 5);
+              }),
+              _quickActionCard(Icons.settings, isArabic ? 'الإعدادات' : 'Settings', () {
+                setState(() => _selectedIndex = 6);
               }),
             ],
           ),
