@@ -11,7 +11,6 @@ class WorkspaceScreen extends StatefulWidget {
 class _WorkspaceScreenState extends State<WorkspaceScreen> {
   static const platform = MethodChannel('karkhana.native.app/bridge');
   List<Map<String, dynamic>> _projects = [];
-  String _activeProject = '';
   bool _isLoading = true;
 
   @override
@@ -38,7 +37,6 @@ class _WorkspaceScreenState extends State<WorkspaceScreen> {
                   })
               .toList();
         }
-        _activeProject = _projects.isNotEmpty ? _projects.first['id'] : '';
         _isLoading = false;
       });
     } catch (e) {
@@ -51,7 +49,6 @@ class _WorkspaceScreenState extends State<WorkspaceScreen> {
       for (var p in _projects) {
         p['isActive'] = p['id'] == projectId;
       }
-      _activeProject = projectId;
     });
   }
 
