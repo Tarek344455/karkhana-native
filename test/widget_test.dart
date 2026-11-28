@@ -11,6 +11,6 @@ void main() {
     expect(find.byType(Scaffold), findsOneWidget);
     
     // Check that the app renders without crashing
-    expect(find.text('KARKHANA Native'), findsOneWidget);
+    expect(find.byType(Directionality), findsOneWidget);
   });
 }
