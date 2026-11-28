@@ -1,11 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'screens/automation_screen.dart';
-import 'screens/reports_screen.dart';
-import 'screens/workspace_screen.dart';
-import 'screens/opencode_sessions_screen.dart';
 import 'screens/terminal_screen.dart';
-import 'screens/ai_workspace_screen.dart';
 
 void main() {
   runApp(const KarkhanaApp());
