@@ -4,12 +4,8 @@ import 'package:karkhana_native/main.dart';
 
 void main() {
   testWidgets('home renders with navigation', (WidgetTester tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        locale: Locale('ar'),
-        home: KarkhanaApp(),
-      ),
-    );
+    // KarkhanaApp already provides its own MaterialApp with locale: Locale('ar', '')
+    await tester.pumpWidget(const KarkhanaApp());
     
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.byType(Scaffold), findsOneWidget);
