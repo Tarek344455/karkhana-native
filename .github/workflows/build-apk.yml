@@ -73,7 +73,7 @@ jobs:
             exit 1
           fi
           echo "APK size: $(du -h "$APK_PATH" | cut -f1)"
-          unzip -l "$APK_PATH" | grep "libarm64-v8a/libapp.so" || {
+          unzip -l "$APK_PATH" | grep -E "arm64-v8a.*libapp\\.so" || {
             echo "ERROR: arm64-v8a native library not found in APK"
             exit 1
           }
