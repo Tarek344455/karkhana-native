@@ -1,9 +1,17 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+<manifest xmlns:android="http://schemas.android.com/apk/res.android"
     package="com.karkhana.nativeapp">
 
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="com.termux.permission.RUN_COMMAND"/>
+
+    <queries>
+        <package android:name="com.termux"/>
+        <intent>
+            <action android:name="com.termux.RUN_COMMAND"/>
+        </intent>
+    </queries>
 
     <application
         android:label="KARKHANA Native"
