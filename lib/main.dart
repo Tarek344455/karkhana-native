@@ -101,47 +101,45 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
+        drawer: _isLoading ? null : _buildDrawer(),
         body: _isLoading
             ? const Center(child: CircularProgressIndicator())
-            : Scaffold(
-                drawer: _buildDrawer(),
-                body: IndexedStack(
-                  index: _selectedIndex,
-                  children: [
-                    _buildDashboard(),
-                    const FileManagerScreen(),
-                    const SystemMonitorScreen(),
-                    const TerminalScreen(),
-                    const SettingsScreen(),
-                  ],
-                ),
-                bottomNavigationBar: NavigationBar(
-                  selectedIndex: _selectedIndex,
-                  onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-                  destinations: const [
-                    NavigationDestination(
-                      icon: Icon(Icons.dashboard),
-                      label: 'الرئيسية',
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.folder),
-                      label: 'ملفات',
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.memory),
-                      label: 'النظام',
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.terminal),
-                      label: 'المحطة',
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.menu),
-                      label: 'المزيد',
-                    ),
-                  ],
-                ),
+            : IndexedStack(
+                index: _selectedIndex,
+                children: [
+                  _buildDashboard(),
+                  const FileManagerScreen(),
+                  const SystemMonitorScreen(),
+                  const TerminalScreen(),
+                  const SettingsScreen(),
+                ],
               ),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _selectedIndex,
+          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.dashboard),
+              label: 'الرئيسية',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.folder),
+              label: 'ملفات',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.memory),
+              label: 'النظام',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.terminal),
+              label: 'المحطة',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.menu),
+              label: 'المزيد',
+            ),
+          ],
+        ),
       ),
     );
   }
