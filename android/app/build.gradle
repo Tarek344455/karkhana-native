@@ -40,8 +40,8 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.karkhana.native"
-        namespace "com.karkhana.native"
+        applicationId "com.karkhana.nativeapp"
+        namespace "com.karkhana.nativeapp"
         minSdkVersion 21
         targetSdkVersion 29
         versionCode flutterVersionCode.toInteger()

@@ -1,4 +1,4 @@
-package com.karkhana.native
+package com.karkhana.nativeapp
 
 import io.flutter.embedding.android.FlutterActivity
 
