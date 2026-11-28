@@ -5,6 +5,7 @@ import 'screens/reports_screen.dart';
 import 'screens/workspace_screen.dart';
 import 'screens/opencode_sessions_screen.dart';
 import 'screens/terminal_screen.dart';
+import 'screens/ai_workspace_screen.dart';
 
 void main() {
   runApp(const KarkhanaApp());
@@ -118,6 +119,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   const WorkspaceScreen(),
                   const OpenCodeSessionsScreen(),
                   const TerminalScreen(),
+                  const AIWorkspaceScreen(),
                   const SettingsScreen(),
                 ],
               ),
@@ -156,6 +158,10 @@ class _HomeScreenState extends State<HomeScreen> {
             NavigationDestination(
               icon: Icon(Icons.terminal),
               label: 'المحطة',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.psychology),
+              label: 'AI Workspace',
             ),
             NavigationDestination(
               icon: Icon(Icons.settings),
